@@ -37,9 +37,9 @@ resultado = {}
 for alias in ["champion", "challenger"]:
     versao = int(client.get_model_version_by_alias(MODEL_NAME, alias).version)
     # TODO 1: carregue o modelo pelo alias (dica: mlflow.pyfunc.load_model, como na função avaliar da T3)
-    model = ...
+    model = mlflow.pyfunc.load_model(f"models:/{MODEL_NAME}@{alias}")
     # TODO 2: calcule as métricas desse modelo em X, y (dica: regression_metrics)
-    metricas = ...
+    metricas = regression_metrics(y, model.predict(X))
     resultado[alias] = {"versao": versao, **metricas}
 
 resultado["teste"] = {"inicio": test["dteday"].min(), "fim": test["dteday"].max(), "linhas": len(test)}
@@ -52,7 +52,7 @@ periodo = f"{test['dteday'].min()} a {test['dteday'].max()}"
 print(f"\nTeste: {periodo} ({len(test)} linhas)")
 
 # TODO 3: a regra de decisão. O challenger vence se o RMSE dele for menor que o do champion
-venceu = ...
+venceu = chall["rmse"] < champ["rmse"]
 print(f"Challenger {'VENCEU' if venceu else 'NÃO venceu'}: "
       f"RMSE {chall['rmse']:.1f} vs {champ['rmse']:.1f} (champion)")
 
