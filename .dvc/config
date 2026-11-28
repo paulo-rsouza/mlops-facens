@@ -1,4 +1,6 @@
 [core]
-    remote = local
+    remote = origin
 ['remote "local"']
     url = ../../dvc-storage
+['remote "origin"']
+    url = https://dagshub.com/paulo22052011/mlops-facens.dvc
